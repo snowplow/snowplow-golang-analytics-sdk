@@ -28,7 +28,8 @@ const (
 	EmptyFieldErr string = `field is empty`
 )
 
-var json = jsoniter.Config{}.Froze()
+// UseNumber decodes numbers as json.Number, so large integers are not rounded to float64.
+var json = jsoniter.Config{UseNumber: true}.Froze()
 
 type KeyVal struct {
 	Key   string

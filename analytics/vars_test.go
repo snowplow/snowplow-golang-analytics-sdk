@@ -14,6 +14,7 @@
 package analytics
 
 import (
+	stdjson "encoding/json" // aliased: the package declares its own `json` (jsoniter config)
 	"strings"
 	"time"
 
@@ -203,26 +204,26 @@ var eventMapWithGeo = map[string]any{
 		"keywords":      []any{"snowplow", "javascript", "tracker", "event"},
 	}},
 	"contexts_org_w3_performance_timing_1": []any{map[string]any{
-		"connectEnd":                 1.415358090183e+12,
-		"connectStart":               1.415358090103e+12,
-		"domComplete":                0.0,
-		"domContentLoadedEventEnd":   1.415358091309e+12,
-		"domContentLoadedEventStart": 1.415358090968e+12,
-		"domInteractive":             1.415358090886e+12,
-		"domLoading":                 1.41535809027e+12,
-		"domainLookupEnd":            1.415358090102e+12,
-		"domainLookupStart":          1.415358090102e+12,
-		"fetchStart":                 1.41535808987e+12,
-		"loadEventEnd":               0.0,
-		"loadEventStart":             0.0,
-		"navigationStart":            1.415358089861e+12,
-		"redirectEnd":                0.0,
-		"redirectStart":              0.0,
-		"requestStart":               1.415358090183e+12,
-		"responseEnd":                1.415358090265e+12,
-		"responseStart":              1.415358090265e+12,
-		"unloadEventEnd":             1.415358090287e+12,
-		"unloadEventStart":           1.41535809027e+12,
+		"connectEnd":                 stdjson.Number("1415358090183"),
+		"connectStart":               stdjson.Number("1415358090103"),
+		"domComplete":                stdjson.Number("0"),
+		"domContentLoadedEventEnd":   stdjson.Number("1415358091309"),
+		"domContentLoadedEventStart": stdjson.Number("1415358090968"),
+		"domInteractive":             stdjson.Number("1415358090886"),
+		"domLoading":                 stdjson.Number("1415358090270"),
+		"domainLookupEnd":            stdjson.Number("1415358090102"),
+		"domainLookupStart":          stdjson.Number("1415358090102"),
+		"fetchStart":                 stdjson.Number("1415358089870"),
+		"loadEventEnd":               stdjson.Number("0"),
+		"loadEventStart":             stdjson.Number("0"),
+		"navigationStart":            stdjson.Number("1415358089861"),
+		"redirectEnd":                stdjson.Number("0"),
+		"redirectStart":              stdjson.Number("0"),
+		"requestStart":               stdjson.Number("1415358090183"),
+		"responseEnd":                stdjson.Number("1415358090265"),
+		"responseStart":              stdjson.Number("1415358090265"),
+		"unloadEventEnd":             stdjson.Number("1415358090287"),
+		"unloadEventStart":           stdjson.Number("1415358090270"),
 	}},
 	"derived_tstamp":      tstampValue,
 	"domain_sessionid":    "2b15e5c8-d3b1-11e4-b9d6-1681e6b88ec1",
@@ -292,7 +293,7 @@ var unstructMap = map[string]any{"unstruct_event_com_snowplowanalytics_snowplow_
 
 var contextsArray = []any{"blog"}
 
-var multipleContextsMap = map[string]any{"contexts_org_schema_web_page_1": []any{map[string]any{"author": "Fred Blundun", "breadcrumb": []any{"blog", "releases"}, "datePublished": "2014-11-06T00:00:00Z", "genre": "blog", "inLanguage": "en-US", "keywords": []any{"snowplow", "javascript", "tracker", "event"}}}, "contexts_org_w3_performance_timing_1": []any{map[string]any{"connectEnd": 1.415358090183e+12, "connectStart": 1.415358090103e+12, "domComplete": 0.0, "domContentLoadedEventEnd": 1.415358091309e+12, "domContentLoadedEventStart": 1.415358090968e+12, "domInteractive": 1.415358090886e+12, "domLoading": 1.41535809027e+12, "domainLookupEnd": 1.415358090102e+12, "domainLookupStart": 1.415358090102e+12, "fetchStart": 1.41535808987e+12, "loadEventEnd": 0.0, "loadEventStart": 0.0, "navigationStart": 1.415358089861e+12, "redirectEnd": 0.0, "redirectStart": 0.0, "requestStart": 1.415358090183e+12, "responseEnd": 1.415358090265e+12, "responseStart": 1.415358090265e+12, "unloadEventEnd": 1.415358090287e+12, "unloadEventStart": 1.41535809027e+12}}}
+var multipleContextsMap = map[string]any{"contexts_org_schema_web_page_1": []any{map[string]any{"author": "Fred Blundun", "breadcrumb": []any{"blog", "releases"}, "datePublished": "2014-11-06T00:00:00Z", "genre": "blog", "inLanguage": "en-US", "keywords": []any{"snowplow", "javascript", "tracker", "event"}}}, "contexts_org_w3_performance_timing_1": []any{map[string]any{"connectEnd": stdjson.Number("1415358090183"), "connectStart": stdjson.Number("1415358090103"), "domComplete": stdjson.Number("0"), "domContentLoadedEventEnd": stdjson.Number("1415358091309"), "domContentLoadedEventStart": stdjson.Number("1415358090968"), "domInteractive": stdjson.Number("1415358090886"), "domLoading": stdjson.Number("1415358090270"), "domainLookupEnd": stdjson.Number("1415358090102"), "domainLookupStart": stdjson.Number("1415358090102"), "fetchStart": stdjson.Number("1415358089870"), "loadEventEnd": stdjson.Number("0"), "loadEventStart": stdjson.Number("0"), "navigationStart": stdjson.Number("1415358089861"), "redirectEnd": stdjson.Number("0"), "redirectStart": stdjson.Number("0"), "requestStart": stdjson.Number("1415358090183"), "responseEnd": stdjson.Number("1415358090265"), "responseStart": stdjson.Number("1415358090265"), "unloadEventEnd": stdjson.Number("1415358090287"), "unloadEventStart": stdjson.Number("1415358090270")}}}
 
 var wholeContextMap = []any{map[string]any{"author": "Fred Blundun", "breadcrumb": []any{"blog", "releases"}, "datePublished": "2014-11-06T00:00:00Z", "genre": "blog", "inLanguage": "en-US", "keywords": []any{"snowplow", "javascript", "tracker", "event"}}}
 

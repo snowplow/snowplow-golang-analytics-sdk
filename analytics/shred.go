@@ -18,8 +18,6 @@ import (
 	"regexp"
 	"strings"
 	"unicode" // For camel to snake case - consider alternative?
-
-	jsoniter "github.com/json-iterator/go"
 )
 
 var schema_pattern = regexp.MustCompile(SCHEMA_URI_REGEX)
@@ -117,7 +115,7 @@ func fixSchema(prefix string, schemaUri string) (string, error) {
 func shredContexts(contexts string) ([]KeyVal, error) {
 	ctxts := Contexts{}
 
-	err := jsoniter.Unmarshal([]byte(contexts), &ctxts)
+	err := json.Unmarshal([]byte(contexts), &ctxts)
 	if err != nil {
 		return nil, fmt.Errorf("error unmarshaling context JSON: %w", err)
 	}
@@ -151,7 +149,7 @@ func shredUnstruct(unstruct string) ([]KeyVal, error) {
 
 	event := UnstructEvent{}
 
-	err := jsoniter.Unmarshal([]byte(unstruct), &event)
+	err := json.Unmarshal([]byte(unstruct), &event)
 	if err != nil {
 		return nil, fmt.Errorf("error unmarshaling unstruct event JSON: %w", err)
 	}
