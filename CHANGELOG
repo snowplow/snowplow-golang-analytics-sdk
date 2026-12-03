@@ -1,3 +1,9 @@
+Version 0.5.0 (2026-12-03)
+--------------------------
+Convert dashes to underscores in schema key names (#48)
+Decode self-describing data with UseNumber to preserve large integers (#51)
+Return []any from GetContextValue and no error for missing unstruct paths (#36, #37, #52)
+
 Version 0.4.1 (2026-03-30)
 --------------------------
 Performance optimizations with bounded schema cache (#47)
