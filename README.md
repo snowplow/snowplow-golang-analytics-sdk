@@ -93,7 +93,7 @@ func main() {
     }
     
     // Get a value from the unstruct_event field using its path
-    _, err = parsedEvent.GetContextValue(`snowplow_add_to_cart_1`, `currency`, 0) // unstruct_event.snowplow_add_to_cart_1.currency[0]
+    _, err = parsedEvent.GetUnstructEventValue(`items`, 0, `currency`) // the unstruct event's data.items[0].currency
     if err != nil {
         fmt.Printf("error getting unstruct_event value: %w\n", err)
         return
