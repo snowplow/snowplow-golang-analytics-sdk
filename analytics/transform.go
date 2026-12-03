@@ -224,16 +224,31 @@ func (event ParsedEvent) GetValue(field string) (any, error) {
 	return kvPairs[0].Value, nil
 }
 
-// GetUnstructEventValue returns the value for a provided atomic field inside an event's unstruct_event field
+// GetUnstructEventValue returns the value for a provided atomic field inside an event's unstruct_event field.
+// If the path does not exist, or the unstruct_event field is empty, it returns no value and no error.
+// It returns an error if the unstruct_event field is not valid JSON.
 func (event ParsedEvent) GetUnstructEventValue(path ...any) (any, error) {
-	fullPath := append([]any{`data`, `data`}, path...)
+	unstructEvent := []byte(event[indexMap["unstruct_event"]])
+	if len(unstructEvent) == 0 {
+		return nil, nil
+	}
+	if !json.Valid(unstructEvent) {
+		return nil, fmt.Errorf("unstruct_event field is not valid JSON")
+	}
 
-	el := json.Get([]byte(event[indexMap["unstruct_event"]]), fullPath...)
+	fullPath := append([]any{`data`, `data`}, path...)
+	el := json.Get(unstructEvent, fullPath...)
+	if el.ValueType() == jsoniter.InvalidValue {
+		// The path does not exist in the unstruct event
+		return nil, nil
+	}
 	return el.GetInterface(), el.LastError()
 }
 
-// GetContextValue returns the value for a provided atomic field inside an event's contexts or derived_contexts
-func (event ParsedEvent) GetContextValue(contextName string, path ...any) (any, error) {
+// GetContextValue returns the values for a provided atomic field inside an event's contexts or derived_contexts,
+// one for each instance of the context that contains the path.
+// If no instance contains the path, it returns no values and no error.
+func (event ParsedEvent) GetContextValue(contextName string, path ...any) ([]any, error) {
 	contextNames := []string{`contexts`, `derived_contexts`}
 	var contexts []any
 	for _, c := range contextNames {

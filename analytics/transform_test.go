@@ -350,7 +350,7 @@ func TestGetUnstructEventValue(t *testing.T) {
 	assert.Equal(`foreground`, unstructValue)
 
 	unstructValue, err = fullEvent.GetUnstructEventValue(`elementClassesBoo`, 0)
-	assert.NotNil(err)
+	assert.Nil(err)
 	assert.Nil(unstructValue)
 
 	unstructValue, err = fullEvent.GetUnstructEventValue(`elementId`)
@@ -360,6 +360,50 @@ func TestGetUnstructEventValue(t *testing.T) {
 	unstructValue, err = fullEvent.GetUnstructEventValue(`unicodeTest`)
 	assert.Nil(err)
 	assert.Equal(`<>angry_birds`, unstructValue)
+}
+
+func eventWithUnstruct(unstructEvent string) ParsedEvent {
+	event := make(ParsedEvent, len(fullEvent))
+	copy(event, fullEvent)
+	event[indexMap["unstruct_event"]] = unstructEvent
+	return event
+}
+
+func TestGetUnstructEventValueNotFound(t *testing.T) {
+	testCases := []struct {
+		name  string
+		event ParsedEvent
+		path  []any
+	}{
+		{name: "missing key", event: fullEvent, path: []any{`nope`}},
+		{name: "missing nested key", event: fullEvent, path: []any{`elementClasses`, `nope`}},
+		{name: "index out of range", event: fullEvent, path: []any{`elementClasses`, 5}},
+		{name: "empty unstruct_event field", event: eventWithUnstruct(``), path: []any{`elementId`}},
+	}
+
+	for _, testCase := range testCases {
+		t.Run(testCase.name, func(t *testing.T) {
+			value, err := testCase.event.GetUnstructEventValue(testCase.path...)
+			assert.Nil(t, err)
+			assert.Nil(t, value)
+		})
+	}
+}
+
+func TestGetUnstructEventValueNull(t *testing.T) {
+	event := eventWithUnstruct(`{"schema":"iglu:com.snowplowanalytics.snowplow/unstruct_event/jsonschema/1-0-0","data":{"schema":"iglu:com.acme/test/jsonschema/1-0-0","data":{"nullField":null}}}`)
+
+	value, err := event.GetUnstructEventValue(`nullField`)
+	assert.Nil(t, err)
+	assert.Nil(t, value)
+}
+
+func TestGetUnstructEventValueMalformed(t *testing.T) {
+	event := eventWithUnstruct(`{"schema":"iglu:com.snowplowanalytics.snowplow/unstruct_event/jsonschema/1-0-0","data":{"schema":"iglu:com.acme/test/jsonschema/1-0-0","data":{"elementId":`)
+
+	value, err := event.GetUnstructEventValue(`elementId`)
+	assert.NotNil(t, err)
+	assert.Nil(t, value)
 }
 
 func TestGetContextValue(t *testing.T) {
