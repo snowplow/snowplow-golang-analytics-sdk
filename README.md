@@ -162,13 +162,15 @@ ToMapWithGeo adds the geo_location field, and transforms a valid Snowplow Parsed
 func (event ParsedEvent) GetUnstructEventValue(path ...interface{}) (interface{}, error) {
 ```
 
-GetUnstructEventValue gets a value from a parsed event's unstruct_event using it's path (`example1[0].example2`).
+GetUnstructEventValue gets a value from a parsed event's unstruct_event using it's path (`example1[0].example2`). If the path does not exist, or the event has no unstruct_event, it returns a nil value and a nil error. It returns an error if the unstruct_event is not valid JSON.
 
 ```go
-func (event ParsedEvent) GetContextValue(contextName string, path ...interface{}) (interface{}, error) {
+func (event ParsedEvent) GetContextValue(contextName string, path ...interface{}) ([]interface{}, error) {
 ```
 
-GetContextValue gets a value from a parsed event's contexts using it's path (`contexts_example_1.example[0]`)
+GetContextValue gets a value from a parsed event's contexts using it's path (`contexts_example_1.example[0]`). It returns one value for each instance of the context that contains the path. If no instance contains the path, it returns no values and a nil error.
+
+Previous versions declared the return type as `interface{}`. Code that type-asserts the result to `[]interface{}` no longer compiles and should use the returned slice directly.
 
 ## Schema Key Cache
 
