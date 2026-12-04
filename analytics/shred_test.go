@@ -14,6 +14,7 @@
 package analytics
 
 import (
+	stdjson "encoding/json" // aliased: the package declares its own `json` (jsoniter config)
 	"fmt"
 	"testing"
 
@@ -110,8 +111,8 @@ func TestShredContexts(t *testing.T) {
 	assert := assert.New(t)
 
 	// correct values
-	map1 := map[string]any{"field1": 1.0} // using decimals as the interface value is interpreted as float64
-	map2 := map[string]any{"field1": 2.0}
+	map1 := map[string]any{"field1": stdjson.Number("1")}
+	map2 := map[string]any{"field1": stdjson.Number("2")}
 	var expected = []KeyVal{{"contexts_com_acme_test_context_1", []any{map1, map2}}}
 
 	shreddedContexts, err := shredContexts(ctxt)
