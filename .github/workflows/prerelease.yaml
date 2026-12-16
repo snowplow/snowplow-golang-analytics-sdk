@@ -7,9 +7,14 @@ on:
         description: 'The prerelease tag'
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     
     steps:
       - name: Checkout
